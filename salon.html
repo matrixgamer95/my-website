@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Salon Website Order</title>
+<style>
+  :root{
+    --accent:#9333ea;
+    --accent-dark:#7e22ce;
+    --card-bg: rgba(255,255,255,0.93);
+  }
+
+  /* page + background image (make sure salon.jpeg is in same folder) */
+  html,body{
+    height:100%;
+    margin:0;
+    font-family:"Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    color:#111827;
+  }
+  body{
+    /* use salon.jpeg as full-page background */
+    background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('salon.jpeg') center center / cover no-repeat fixed;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:30px;
+  }
+
+  /* main centered card */
+  .card{
+    width:100%;
+    max-width:920px;
+    background: var(--card-bg);
+    border-radius:16px;
+    box-shadow: 0 15px 50px rgba(12,18,24,0.45);
+    overflow:hidden;
+    display:grid;
+    grid-template-columns: 1fr 420px;
+  }
+
+  /* left content (form) */
+  .left {
+    padding:34px 36px;
+  }
+  h1{
+    margin:0 0 6px 0;
+    font-size:1.6rem;
+    color:var(--accent);
+    letter-spacing:0.2px;
+  }
+  p.lead{
+    margin:6px 0 18px 0;
+    color:#374151;
+  }
+
+  form { display:flex; flex-direction:column; gap:12px; }
+  input[type="text"], input[type="email"], textarea, input[type="file"]{
+    width:100%;
+    padding:12px 14px;
+    border-radius:10px;
+    border:1px solid #e6e9ee;
+    font-size:0.95rem;
+    outline: none;
+  }
+  textarea{ min-height:120px; resize:vertical; }
+  .btn{
+    display:inline-block;
+    background: linear-gradient(90deg,var(--accent),var(--accent-dark));
+    color:white;
+    border:none;
+    padding:12px 14px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+    box-shadow: 0 8px 20px rgba(99,102,241,0.15);
+  }
+  .btn:hover{ transform:translateY(-2px); }
+
+  /* right sidebar info */
+  .right {
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.03));
+    padding:28px;
+    border-left:1px solid rgba(15,23,42,0.03);
+  }
+  .price {
+    font-size:1.45rem;
+    color:#111827;
+    font-weight:700;
+  }
+  .features{ margin:14px 0; list-style:disc; padding-left:18px; color:#374151; }
+  .small { font-size:0.9rem; color:#6b7280; }
+
+  /* responsive */
+  @media (max-width:880px){
+    .card{ grid-template-columns: 1fr; }
+    .right{ border-left:none; border-top:1px solid rgba(15,23,42,0.03); }
+  }
+</style>
+<!-- EmailJS lib (keep placeholders) -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+  (function(){
+    emailjs.init("YOUR_EMAILJS_PUBLIC_KEY"); // ← replace with your EmailJS public key
+  })();
+
+  function sendEmail(e){
+    e.preventDefault();
+    // note: EmailJS sendForm can handle file if template configured in EmailJS
+    emailjs.sendForm('YOUR_SERVICE_ID','YOUR_TEMPLATE_ID', e.target)
+      .then(function(){
+        alert("✅ Details & photo sent — we'll contact you soon.");
+        e.target.reset();
+      }, function(err){
+        alert("❌ Error sending. Check console.\n" + JSON.stringify(err));
+        console.error(err);
+      });
+  }
+</script>
+</head>
+<body>
+
+<div class="card" role="main" aria-labelledby="page-title">
+  <div class="left">
+    <h1 id="page-title">Salon Website — Order & Details</h1>
+    <p class="lead">Fill the form and upload reference photos. We’ll review and email you a quote. Pay advance to confirm.</p>
+
+    <form onsubmit="sendEmail(event)" enctype="multipart/form-data" >
+      <input type="text" name="name" placeholder="Your full name" required />
+      <input type="email" name="email" placeholder="Your email (we'll contact here)" required />
+      <input type="text" name="phone" placeholder="Phone / WhatsApp (optional)" />
+      <textarea name="message" placeholder="Describe your salon needs, colour palette, pages required (e.g., services, gallery, booking)..." required></textarea>
+
+      <!-- file input (single file here) -->
+      <label style="font-size:0.9rem;color:#374151;">Upload reference photo (jpeg/png)</label>
+      <input type="file" name="photo" accept="image/*" required />
+
+      <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap;">
+        <button type="submit" class="btn">Send Details & Photo</button>
+
+        <!-- placeholder payment links — replace with your Razorpay/PayPal links -->
+        <a href="https://rzp.io/l/advance-pay-salon" target="_blank" style="text-decoration:none;">
+          <button type="button" class="btn" style="background:#16a34a;">Pay Advance</button>
+        </a>
+        <a href="https://rzp.io/l/final-pay-salon" target="_blank" style="text-decoration:none;">
+          <button type="button" class="btn" style="background:#0ea5a8;">Pay Pending</button>
+        </a>
+      </div>
+    </form>
+
+    <p class="small" style="margin-top:12px;">
+      We will receive your message at configured EmailJS email (set your template to send to matrixgamer750@gmail.com).
+    </p>
+  </div>
+
+  <aside class="right" aria-label="Package info">
+    <div class="price">Salon Starter • ₹21,999</div>
+    <ul class="features">
+      <li>Stylish homepage & gallery</li>
+      <li>Online appointment form</li>
+      <li>Pricing & services pages</li>
+      <li>Responsive & SEO-friendly</li>
+    </ul>
+
+    <div style="margin-top:18px;">
+      <div style="font-weight:600;margin-bottom:6px;">What happens next</div>
+      <div class="small">We review your requirements → send quote → you pay advance → we deliver → you pay remaining.</div>
+    </div>
+  </aside>
+</div>
+
+</body>
+</html>

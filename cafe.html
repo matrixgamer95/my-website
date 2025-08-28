@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Cafe Website Order</title>
+<style>
+  :root{
+    --accent:#d97706;
+    --accent-dark:#b45309;
+    --card-bg: rgba(255,255,255,0.93);
+  }
+
+  /* page + background image */
+  html,body{
+    height:100%;
+    margin:0;
+    font-family:"Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    color:#111827;
+  }
+  body{
+    /* cafe.jpeg full-page background */
+    background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('cafe.jpeg') center center / cover no-repeat fixed;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:30px;
+  }
+
+  /* main centered card */
+  .card{
+    width:100%;
+    max-width:920px;
+    background: var(--card-bg);
+    border-radius:16px;
+    box-shadow: 0 15px 50px rgba(12,18,24,0.45);
+    overflow:hidden;
+    display:grid;
+    grid-template-columns: 1fr 420px;
+  }
+
+  .left { padding:34px 36px; }
+  h1{
+    margin:0 0 6px 0;
+    font-size:1.6rem;
+    color:var(--accent);
+    letter-spacing:0.2px;
+  }
+  p.lead{
+    margin:6px 0 18px 0;
+    color:#374151;
+  }
+
+  form { display:flex; flex-direction:column; gap:12px; }
+  input[type="text"], input[type="email"], textarea, input[type="file"]{
+    width:100%;
+    padding:12px 14px;
+    border-radius:10px;
+    border:1px solid #e6e9ee;
+    font-size:0.95rem;
+    outline:none;
+  }
+  textarea{ min-height:120px; resize:vertical; }
+  .btn{
+    display:inline-block;
+    background: linear-gradient(90deg,var(--accent),var(--accent-dark));
+    color:white;
+    border:none;
+    padding:12px 14px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+    box-shadow: 0 8px 20px rgba(99,102,241,0.15);
+  }
+  .btn:hover{ transform:translateY(-2px); }
+
+  .right{
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.03));
+    padding:28px;
+    border-left:1px solid rgba(15,23,42,0.03);
+  }
+  .price{
+    font-size:1.45rem;
+    color:#111827;
+    font-weight:700;
+  }
+  .features{ margin:14px 0; list-style:disc; padding-left:18px; color:#374151; }
+  .small{ font-size:0.9rem; color:#6b7280; }
+
+  @media (max-width:880px){
+    .card{ grid-template-columns: 1fr; }
+    .right{ border-left:none; border-top:1px solid rgba(15,23,42,0.03); }
+  }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+  (function(){
+    emailjs.init("YOUR_EMAILJS_PUBLIC_KEY");
+  })();
+
+  function sendEmail(e){
+    e.preventDefault();
+    emailjs.sendForm('YOUR_SERVICE_ID','YOUR_TEMPLATE_ID', e.target)
+      .then(function(){
+        alert("✅ Cafe details sent successfully!");
+        e.target.reset();
+      }, function(err){
+        alert("❌ Error sending.\n" + JSON.stringify(err));
+        console.error(err);
+      });
+  }
+</script>
+</head>
+<body>
+
+<div class="card" role="main" aria-labelledby="page-title">
+  <div class="left">
+    <h1 id="page-title">Cafe Website — Order & Details</h1>
+    <p class="lead">Fill in the form with your cafe theme, style, and reference images. We’ll send you a quote.</p>
+
+    <form onsubmit="sendEmail(event)" enctype="multipart/form-data">
+      <input type="text" name="name" placeholder="Your full name" required />
+      <input type="email" name="email" placeholder="Your email" required />
+      <input type="text" name="phone" placeholder="Phone / WhatsApp (optional)" />
+      <textarea name="message" placeholder="Describe your cafe design, menu pages, gallery, etc." required></textarea>
+
+      <label style="font-size:0.9rem;color:#374151;">Upload reference photo (jpeg/png)</label>
+      <input type="file" name="photo" accept="image/*" required />
+
+      <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap;">
+        <button type="submit" class="btn">Send Details & Photo</button>
+
+        <a href="https://rzp.io/l/advance-pay-cafe" target="_blank" style="text-decoration:none;">
+          <button type="button" class="btn" style="background:#16a34a;">Pay Advance</button>
+        </a>
+        <a href="https://rzp.io/l/final-pay-cafe" target="_blank" style="text-decoration:none;">
+          <button type="button" class="btn" style="background:#0ea5a8;">Pay Pending</button>
+        </a>
+      </div>
+    </form>
+
+    <p class="small" style="margin-top:12px;">
+      Your message will be delivered via EmailJS to matrixgamer750@gmail.com (configure in your template).
+    </p>
+  </div>
+
+  <aside class="right" aria-label="Cafe Package info">
+    <div class="price">Cafe Starter • ₹18,499</div>
+    <ul class="features">
+      <li>Modern cafe-style homepage</li>
+      <li>Menu & gallery pages</li>
+      <li>Online reservation form</li>
+      <li>SEO & mobile-friendly</li>
+    </ul>
+
+    <div style="margin-top:18px;">
+      <div style="font-weight:600;margin-bottom:6px;">How it works</div>
+      <div class="small">We review your details → send quote → you pay advance → we build → you pay remaining.</div>
+    </div>
+  </aside>
+</div>
+
+</body>
+</html>

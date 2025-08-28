@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Websites Market</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #f1f5f9;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* HEADER */
+    header {
+      background: white;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      padding: 20px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      animation: fadeInDown 1s ease;
+    }
+    header nav a {
+      margin: 0 15px;
+      font-weight: 500;
+      color: #334155;
+      transition: color .3s, transform .3s;
+    }
+    header nav a:hover { color: #2563eb; transform: scale(1.05); }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 120px 20px;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: white;
+      animation: fadeIn 2s ease;
+    }
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 15px;
+      letter-spacing: -1px;
+    }
+    .hero p { font-size: 1.3rem; opacity: 0.9; }
+
+    /* SECTION */
+    section { max-width: 1200px; margin: auto; padding: 80px 20px; }
+    section h2 {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 2.2rem;
+      color: #1e293b;
+      position: relative;
+    }
+    section h2::after {
+      content: "";
+      width: 70px;
+      height: 4px;
+      background: #2563eb;
+      display: block;
+      margin: 15px auto 0;
+      border-radius: 2px;
+    }
+
+    /* LISTINGS */
+    .listings {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      animation: fadeInUp 1.2s ease;
+    }
+    .card {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+      padding: 30px;
+      transition: all 0.3s;
+      position: relative;
+    }
+    .card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+    }
+    .card h3 { margin-bottom: 10px; color: #2563eb; }
+    .price { font-weight: bold; color: #1d4ed8; font-size: 1.2rem; margin: 15px 0; }
+    .card ul { margin: 15px 0; }
+    .card li { margin: 6px 0; }
+    .buy-btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: #2563eb;
+      color: white;
+      border-radius: 10px;
+      transition: background .3s;
+    }
+    .buy-btn:hover { background: #1d4ed8; }
+
+    /* WHY US */
+    .why ul { list-style: none; max-width: 700px; margin: auto; padding: 0; }
+    .why li {
+      background: white;
+      padding: 18px 20px;
+      margin: 12px 0;
+      border-radius: 12px;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+    }
+
+    /* CONTACT */
+    form {
+      max-width: 600px;
+      margin: auto;
+      background: white;
+      padding: 35px;
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+      animation: fadeInUp 1.2s ease;
+    }
+    input, textarea, button {
+      width: 100%; padding: 14px; margin: 12px 0;
+      border-radius: 10px; border: 1px solid #cbd5e1;
+      font-size: 1rem;
+    }
+    button {
+      background: #2563eb; color: white; border: none; cursor: pointer;
+      transition: background .3s;
+    }
+    button:hover { background: #1d4ed8; }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 25px;
+      margin-top: 60px;
+      background: #1e293b;
+      color: white;
+      font-size: 0.95rem;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeIn { from {opacity:0} to {opacity:1} }
+    @keyframes fadeInDown { from {opacity:0;transform:translateY(-30px)} to {opacity:1;transform:translateY(0)} }
+    @keyframes fadeInUp { from {opacity:0;transform:translateY(30px)} to {opacity:1;transform:translateY(0)} }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div><b>Websites Market</b></div>
+    <nav>
+      <a href="#listings">Listings</a>
+      <a href="#why">Why Us</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Premium Ready-to-Launch Websites 🚀</h1>
+    <p>Looks like hard work, delivered in days.</p>
+  </section>
+
+  <!-- LISTINGS -->
+  <section id="listings">
+    <h2>Website Packages</h2>
+    <div class="listings">
+      <div class="card">
+        <h3>Cafe & Bakery Website</h3>
+        <p>Niche: Food & Beverages</p>
+        <p class="price">₹24,999</p>
+        <ul>
+          <li>Menu & Online Orders</li>
+          <li>Instagram Feed</li>
+          <li>Reviews</li>
+        </ul>
+        <a href="cafe.html" class="buy-btn">View & Buy</a>
+      </div>
+      <div class="card">
+        <h3>Gym / Fitness Studio</h3>
+        <p>Niche: Health & Fitness</p>
+        <p class="price">₹32,999</p>
+        <ul>
+          <li>Class Schedule</li>
+          <li>Trainer Profiles</li>
+          <li>WhatsApp Leads</li>
+        </ul>
+        <a href="gym.html" class="buy-btn">View & Buy</a>
+      </div>
+      <div class="card">
+        <h3>Local Salon Website</h3>
+        <p>Niche: Beauty & Wellness</p>
+        <p class="price">₹21,999</p>
+        <ul>
+          <li>Price List</li>
+          <li>Gallery</li>
+          <li>Appointment Form</li>
+        </ul>
+        <a href="salon.html" class="buy-btn">View & Buy</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section id="why" class="why">
+    <h2>Why Choose Us?</h2>
+    <ul>
+      <li>✅ Sleek, professional designs that impress</li>
+      <li>✅ Fully SEO-ready & mobile responsive</li>
+      <li>✅ Transparent pricing, no hidden costs</li>
+      <li>✅ Free support & handover training</li>
+    </ul>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <form onsubmit="alert('Thank you! We will get back soon.'); return false;">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 Websites Market | Crafted with ❤️</p>
+  </footer>
+
+</body>
+</html>
